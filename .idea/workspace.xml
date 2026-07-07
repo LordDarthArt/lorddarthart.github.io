@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="f06b0a0f-2326-4a55-8bf2-1c05f0edbf80" name="Default Changelist" comment="Last changes;">
-      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+    <list default="true" id="f06b0a0f-2326-4a55-8bf2-1c05f0edbf80" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
+    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="CodeStyleSettingsInfer">
-    <option name="done" value="true" />
   </component>
   <component name="ComposerSettings">
     <execution>
@@ -21,31 +17,30 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="MERGE" />
-  </component>
-  <component name="MarkdownSettingsMigration">
-    <option name="stateVersion" value="1" />
-  </component>
-  <component name="ProjectCodeStyleSettingsMigration">
-    <option name="version" value="2" />
   </component>
   <component name="ProjectId" id="1PqDPWahuHhokPskH6BE3SlwfsL" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="2" id="Add" />
+  <component name="PropertiesComponent">
+    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="settings.editor.selected.configurable" value="preferences.lookFeel" />
   </component>
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
-  </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "WebServerToolWindowFactoryState": "false"
-  }
-}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\LordDarthArt\Documents\Работа\LordDarthArt\lorddarthart.github.io\stylesheets" />
     </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="ruleStates">
+      <list>
+        <RuleState>
+          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
+        </RuleState>
+        <RuleState>
+          <option name="name" value="StatusDashboardGroupingRule" />
+        </RuleState>
+      </list>
+    </option>
   </component>
   <component name="RunManager">
     <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/lorddarthart.github.io/index.html" useBuiltInWebServerPort="true">
@@ -57,7 +52,6 @@
       </list>
     </recent_temporary>
   </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="project-level" UseSingleDictionary="true" transferred="true" />
   <component name="SvnConfiguration">
     <configuration />
   </component>
@@ -79,11 +73,10 @@
       <workItem from="1566599395861" duration="42000" />
       <workItem from="1566599868273" duration="39000" />
       <workItem from="1566599984746" duration="224000" />
-      <workItem from="1576367357226" duration="293000" />
-      <workItem from="1588888192265" duration="2330000" />
-      <workItem from="1621151485835" duration="955000" />
-      <workItem from="1621200536131" duration="125000" />
-      <workItem from="1739730592670" duration="376000" />
+      <workItem from="1576367357226" duration="1408000" />
+      <workItem from="1577569990468" duration="81000" />
+      <workItem from="1577570652558" duration="229000" />
+      <workItem from="1579300142884" duration="4027000" />
     </task>
     <task id="LOCAL-00001" summary="Some refactoring">
       <created>1556366671884</created>
@@ -120,60 +113,34 @@
       <option name="project" value="LOCAL" />
       <updated>1576367453054</updated>
     </task>
-    <task id="LOCAL-00006" summary="Returning CNAME, hope this'll work">
-      <created>1588888279979</created>
+    <task id="LOCAL-00006" summary="Removing CNAME; it's not working anymore :-(">
+      <created>1576367680973</created>
       <option name="number" value="00006" />
       <option name="presentableId" value="LOCAL-00006" />
       <option name="project" value="LOCAL" />
-      <updated>1588888279979</updated>
+      <updated>1576367680973</updated>
     </task>
-    <task id="LOCAL-00007" summary="Added Yandex.WebMaster meta tag;">
-      <created>1588890264164</created>
+    <task id="LOCAL-00007" summary="Small update">
+      <created>1579334258308</created>
       <option name="number" value="00007" />
       <option name="presentableId" value="LOCAL-00007" />
       <option name="project" value="LOCAL" />
-      <updated>1588890264164</updated>
+      <updated>1579334258308</updated>
     </task>
-    <task id="LOCAL-00008" summary="Small corrections;">
-      <created>1621151584773</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1621151584773</updated>
-    </task>
-    <task id="LOCAL-00009" summary="Last changes;">
-      <created>1621151852887</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1621151852887</updated>
-    </task>
-    <task id="LOCAL-00010" summary="Last changes;">
-      <created>1621154674438</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1621154674438</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Last changes;">
-      <created>1621200588859</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1621200588859</updated>
-    </task>
-    <option name="localTasksCounter" value="12" />
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
+    <option name="version" value="1" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="COLUMN_ORDER" />
+            </State>
           </value>
         </entry>
       </map>
@@ -194,17 +161,14 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="Some refactoring" />
     <MESSAGE value="Added feedback form view, but without abilities" />
     <MESSAGE value="Corrections" />
     <MESSAGE value="Removed communication form 'cause it's not working&#10;Removed biography 'cause it's useless&#10;Haven't updated any of my projects for a while 'cause i'm working and have no time for that" />
     <MESSAGE value="Formatting" />
     <MESSAGE value="Removing CNAME; it's not working anymore :-(" />
-    <MESSAGE value="Returning CNAME, hope this'll work" />
-    <MESSAGE value="Added Yandex.WebMaster meta tag;" />
-    <MESSAGE value="Small corrections;" />
-    <MESSAGE value="Last changes;" />
-    <option name="LAST_COMMIT_MESSAGE" value="Last changes;" />
+    <MESSAGE value="S" />
+    <MESSAGE value="Small update" />
+    <option name="LAST_COMMIT_MESSAGE" value="Small update" />
   </component>
 </project>

@@ -1,0 +1,220 @@
+.hero {
+  /* The hero always renders on a dark stage, in both themes, so text
+     over the photo stays legible. */
+  --hero-fg: #f5f6f9;
+  --hero-fg-dim: #c3c8d3;
+  --hero-line: rgba(255, 255, 255, 0.12);
+
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: 7rem 5rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hero-fg);
+  background:
+    radial-gradient(1100px 620px at 72% -8%, #241a12 0%, transparent 60%),
+    linear-gradient(180deg, #0c0d11 0%, #0a0b0e 100%);
+}
+
+/* Photographic texture, heavily dimmed. */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.32;
+  filter: grayscale(0.2);
+}
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 10, 13, 0.55) 0%,
+    rgba(9, 10, 13, 0.82) 60%,
+    rgba(9, 10, 13, 0.92) 100%
+  );
+}
+
+/* Warm accent glow. */
+.glow {
+  position: absolute;
+  z-index: -1;
+  top: -18%;
+  right: -8%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+  filter: blur(20px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Soft blend into whatever theme the page body uses. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, var(--bg));
+  pointer-events: none;
+}
+
+.inner {
+  max-width: 60rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--hero-fg);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hero-line);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.6rem;
+}
+.eyebrow svg {
+  color: var(--accent);
+}
+
+.name {
+  font-size: clamp(2.6rem, 1.5rem + 6vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tagline {
+  max-width: 44rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  color: var(--hero-fg-dim);
+  line-height: 1.6;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 2rem;
+  max-width: 48rem;
+}
+/* Light translucent chips on the dark hero. */
+.skills :global(.chip) {
+  color: #e9ebf1;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--hero-line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.4rem;
+}
+/* Neutral (non-primary) buttons need to read on the dark hero too. */
+.actions :global(.btn:not(.btn--primary)) {
+  color: #f2f3f7;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+.actions :global(.btn:not(.btn--primary):hover) {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hero-line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--hero-fg-dim);
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  display: grid;
+  place-items: start center;
+  padding-top: 8px;
+}
+.scrollHint span {
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: scrollDot 1.7s var(--ease) infinite;
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHint span {
+    animation: none;
+  }
+}
