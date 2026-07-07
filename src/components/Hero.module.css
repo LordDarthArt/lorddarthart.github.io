@@ -1,10 +1,4 @@
 .hero {
-  /* The hero always renders on a dark stage, in both themes, so text
-     over the photo stays legible. */
-  --hero-fg: #f5f6f9;
-  --hero-fg-dim: #c3c8d3;
-  --hero-line: rgba(255, 255, 255, 0.12);
-
   position: relative;
   min-height: 100svh;
   display: flex;
@@ -12,20 +6,24 @@
   padding-block: 7rem 5rem;
   overflow: hidden;
   isolation: isolate;
-  color: var(--hero-fg);
+  color: var(--text);
   background:
-    radial-gradient(1100px 620px at 72% -8%, #241a12 0%, transparent 60%),
-    linear-gradient(180deg, #0c0d11 0%, #0a0b0e 100%);
+    radial-gradient(
+      1100px 620px at 72% -8%,
+      color-mix(in srgb, var(--accent) 14%, transparent) 0%,
+      transparent 60%
+    ),
+    var(--bg);
 }
 
-/* Photographic texture, heavily dimmed. */
+/* Photographic texture — only in dark theme, dimmed behind a dark veil. */
 .bg {
   position: absolute;
   inset: 0;
   z-index: -2;
   background-size: cover;
   background-position: center;
-  opacity: 0.32;
+  opacity: 0.3;
   filter: grayscale(0.2);
 }
 .bg::after {
@@ -34,10 +32,14 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(9, 10, 13, 0.55) 0%,
+    rgba(9, 10, 13, 0.5) 0%,
     rgba(9, 10, 13, 0.82) 60%,
     rgba(9, 10, 13, 0.92) 100%
   );
+}
+/* In light theme the dark photo would muddy the section — hide it. */
+:global(:root[data-theme="light"]) .bg {
+  opacity: 0;
 }
 
 /* Warm accent glow. */
@@ -56,7 +58,7 @@
   pointer-events: none;
 }
 
-/* Soft blend into whatever theme the page body uses. */
+/* Soft blend into the section below. */
 .hero::after {
   content: "";
   position: absolute;
@@ -82,9 +84,9 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--hero-fg);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--hero-line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  border: 1px solid var(--border);
   backdrop-filter: blur(8px);
   margin-bottom: 1.6rem;
 }
@@ -97,14 +99,13 @@
   line-height: 1.02;
   letter-spacing: -0.03em;
   margin-bottom: 1.2rem;
-  color: #fff;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+  color: var(--text);
 }
 
 .tagline {
   max-width: 44rem;
   font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
-  color: var(--hero-fg-dim);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
@@ -115,28 +116,12 @@
   margin-top: 2rem;
   max-width: 48rem;
 }
-/* Light translucent chips on the dark hero. */
-.skills :global(.chip) {
-  color: #e9ebf1;
-  background: rgba(255, 255, 255, 0.07);
-  border-color: var(--hero-line);
-}
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2.4rem;
-}
-/* Neutral (non-primary) buttons need to read on the dark hero too. */
-.actions :global(.btn:not(.btn--primary)) {
-  color: #f2f3f7;
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-}
-.actions :global(.btn:not(.btn--primary):hover) {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
 }
 
 .stats {
@@ -145,7 +130,7 @@
   gap: clamp(1.5rem, 5vw, 3.5rem);
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--hero-line);
+  border-top: 1px solid var(--border);
 }
 
 .stat {
@@ -166,7 +151,7 @@
 .statLabel {
   margin-top: 0.15rem;
   font-size: 0.85rem;
-  color: var(--hero-fg-dim);
+  color: var(--text-muted);
 }
 
 .scrollHint {
@@ -176,7 +161,7 @@
   transform: translateX(-50%);
   width: 26px;
   height: 42px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
+  border: 2px solid var(--border-strong);
   border-radius: 999px;
   display: grid;
   place-items: start center;

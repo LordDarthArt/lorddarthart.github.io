@@ -2,7 +2,8 @@ import type { Lang } from "./config";
 
 export interface UIStrings {
   meta: { docTitle: string };
-  nav: { work: string; education: string; contact: string };
+  nav: { expertise: string; work: string; education: string; contact: string };
+  leadership: { eyebrow: string; title: string; sub: string };
   hero: {
     viewWork: string;
     github: string;
@@ -41,8 +42,18 @@ export interface UIStrings {
 
 export const ui: Record<Lang, UIStrings> = {
   en: {
-    meta: { docTitle: "Artyom Tarasov — Mobile Developer" },
-    nav: { work: "Work", education: "Education", contact: "Contact" },
+    meta: { docTitle: "Artyom Tarasov — Lead Mobile Developer" },
+    nav: {
+      expertise: "Expertise",
+      work: "Work",
+      education: "Education",
+      contact: "Contact",
+    },
+    leadership: {
+      eyebrow: "Engineering leadership",
+      title: "What I bring as a lead",
+      sub: "Owning technical direction, the quality bar and delivery on the products I build.",
+    },
     hero: {
       viewWork: "View my work",
       github: "GitHub",
@@ -87,8 +98,18 @@ export const ui: Record<Lang, UIStrings> = {
     },
   },
   ru: {
-    meta: { docTitle: "Артём Тарасов — Мобильный разработчик" },
-    nav: { work: "Проекты", education: "Образование", contact: "Контакты" },
+    meta: { docTitle: "Артём Тарасов — Ведущий мобильный разработчик" },
+    nav: {
+      expertise: "Экспертиза",
+      work: "Проекты",
+      education: "Образование",
+      contact: "Контакты",
+    },
+    leadership: {
+      eyebrow: "Инженерное лидерство",
+      title: "Что я приношу как лид",
+      sub: "Отвечаю за техническое направление, планку качества и доставку на продуктах, которые делаю.",
+    },
     hero: {
       viewWork: "Смотреть работы",
       github: "GitHub",

@@ -41,7 +41,7 @@ export function Hero() {
           {t(profile.role)}
         </p>
 
-        <h1 className={styles.name}>{profile.name}</h1>
+        <h1 className={styles.name}>{t(profile.name)}</h1>
 
         <p className={styles.tagline}>{tagline}</p>
 

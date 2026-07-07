@@ -1,4 +1,5 @@
 import type { Localized } from "./i18n/config";
+import type { IconName } from "./components/Icon";
 
 export type ProjectCategory = "open-source" | "commercial";
 
@@ -48,8 +49,7 @@ export type ContactIcon =
   | "email"
   | "github"
   | "website"
-  | "location"
-  | "skype";
+  | "location";
 
 export interface Contact {
   icon: ContactIcon;
@@ -60,9 +60,16 @@ export interface Contact {
   href: string;
 }
 
+export interface ValueCard {
+  id: string;
+  icon: IconName;
+  title: Localized;
+  text: Localized;
+}
+
 export interface Profile {
-  /** Proper noun, identical in both languages. */
-  name: string;
+  /** Localized: "Artyom Tarasov" (en) / "Артём Тарасов" (ru). */
+  name: Localized;
   role: Localized;
   tagline: Localized;
   skills: Localized<string[]>;

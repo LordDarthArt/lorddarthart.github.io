@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import type { Theme } from "../hooks/useTheme";
 import { useI18n } from "../i18n/LanguageContext";
+import { profile } from "../data/profile";
 import styles from "./Nav.module.css";
 
 interface NavProps {
@@ -10,7 +11,7 @@ interface NavProps {
 }
 
 export function Nav({ theme, onToggleTheme }: NavProps) {
-  const { lang, toggle: toggleLang, ui } = useI18n();
+  const { lang, toggle: toggleLang, t, ui } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -21,7 +22,16 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const name = t(profile.name);
+  const monogram = name
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   const links = [
+    { href: "#expertise", label: ui.nav.expertise },
     { href: "#work", label: ui.nav.work },
     { href: "#education", label: ui.nav.education },
     { href: "#contact", label: ui.nav.contact },
@@ -34,8 +44,8 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
     >
       <div className={`container ${styles.inner}`}>
         <a href="#home" className={styles.brand} onClick={() => setMenuOpen(false)}>
-          <span className={styles.mark}>AT</span>
-          <span className={styles.brandName}>Artyom Tarasov</span>
+          <span className={styles.mark}>{monogram}</span>
+          <span className={styles.brandName}>{name}</span>
         </a>
 
         <nav className={styles.links} aria-label={ui.a11y.primaryNav}>

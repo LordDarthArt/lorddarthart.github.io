@@ -10,7 +10,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p className={styles.copy}>
-          © {year} {profile.name} — {t(profile.role)}
+          © {year} {t(profile.name)} — {t(profile.role)}
         </p>
         <p className={styles.built}>{ui.footer.built}</p>
       </div>

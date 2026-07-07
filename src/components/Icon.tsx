@@ -5,7 +5,6 @@ export type IconName =
   | "github"
   | "website"
   | "location"
-  | "skype"
   | "arrow-up"
   | "external"
   | "close"
@@ -13,7 +12,10 @@ export type IconName =
   | "moon"
   | "menu"
   | "code"
-  | "sparkles";
+  | "sparkles"
+  | "layers"
+  | "shield-check"
+  | "target";
 
 const PATHS: Record<IconName, JSX.Element> = {
   email: (
@@ -41,12 +43,6 @@ const PATHS: Record<IconName, JSX.Element> = {
       <circle cx="12" cy="11" r="2.4" />
     </>
   ),
-  skype: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9 14.4c.7.7 1.8 1.1 3 1.1 1.6 0 2.7-.7 2.7-1.8 0-2.6-5.2-1.2-5.2-3.6 0-1 1-1.7 2.5-1.7 1.1 0 2.1.4 2.7 1" />
-    </>
-  ),
   "arrow-up": <path d="M12 19V5m0 0-6 6m6-6 6 6" />,
   external: (
     <>
@@ -67,6 +63,26 @@ const PATHS: Record<IconName, JSX.Element> = {
   code: <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14" />,
   sparkles: (
     <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Zm6 9 .8 2.2L21 15l-2.2.8L18 18l-.8-2.2L15 15l2.2-.8L18 12Z" />
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 16.5 9 5 9-5" />
+    </>
+  ),
+  "shield-check": (
+    <>
+      <path d="M12 3 5 6v5c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+    </>
   ),
 };
 

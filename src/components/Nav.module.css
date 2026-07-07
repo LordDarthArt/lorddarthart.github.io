@@ -4,15 +4,13 @@
   left: 0;
   right: 0;
   z-index: 100;
-  /* Default state sits over the dark hero → light foreground. */
-  color: #eef0f5;
+  color: var(--text);
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease), color 0.3s var(--ease);
+    box-shadow 0.3s var(--ease);
   border-bottom: 1px solid transparent;
 }
 
 .scrolled {
-  color: var(--text);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
@@ -63,12 +61,12 @@
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 .actions {
@@ -83,32 +81,14 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface);
   transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
     color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .iconBtn:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: #fff;
-}
-
-/* Scrolled → adopt theme colors. */
-.scrolled .link {
-  color: var(--text-muted);
-}
-.scrolled .link:hover {
-  color: var(--text);
-  background: var(--surface-2);
-}
-.scrolled .iconBtn {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--text);
-}
-.scrolled .iconBtn:hover {
   border-color: var(--border-strong);
   color: var(--accent);
 }
@@ -156,14 +136,8 @@
     transform: none;
     pointer-events: auto;
   }
-  /* The dropdown is a themed panel → themed link colors regardless of scroll. */
   .link {
     padding: 0.8rem 0.9rem;
     font-size: 1rem;
-    color: var(--text-muted);
-  }
-  .link:hover {
-    color: var(--text);
-    background: var(--surface-2);
   }
 }
