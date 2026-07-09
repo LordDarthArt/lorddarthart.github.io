@@ -47,6 +47,11 @@
     rgba(9, 10, 13, 0.82) 55%,
     var(--bg) 100%
   );
+  /* Fixed-background "bands" */
+  --band-base: linear-gradient(180deg, #0b0c10, #0d0e12);
+  --band-glow-1: rgba(255, 107, 53, 0.1);
+  --band-glow-2: rgba(255, 159, 28, 0.07);
+  --grid-line: rgba(255, 255, 255, 0.05);
 }
 
 :root[data-theme="light"] {
@@ -66,6 +71,11 @@
     rgba(12, 14, 20, 0.78) 55%,
     var(--bg) 100%
   );
+  /* Fixed-background "bands" */
+  --band-base: linear-gradient(180deg, #f4f6fb, #eaedf4);
+  --band-glow-1: rgba(255, 107, 53, 0.1);
+  --band-glow-2: rgba(255, 159, 28, 0.11);
+  --grid-line: rgba(23, 28, 46, 0.05);
 }
 
 /* ============================================================
@@ -157,6 +167,39 @@ h4 {
   padding-block: var(--section-gap);
 }
 
+/* Sticky parallax background — ONE viewport-fixed layer (a single composited
+   layer, so it never repaints on scroll, unlike background-attachment: fixed).
+   Theme-aware gradient + subtle technical grid. It shows through the
+   transparent ".band" sections; ".solid"/hero/footer cover it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Promote to its own compositor layer so the grid is cached as a texture
+     and never repaints while the page scrolls over it. */
+  transform: translateZ(0);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 46px 46px,
+    radial-gradient(900px 520px at 12% 14%, var(--band-glow-1), transparent 62%),
+    radial-gradient(900px 520px at 88% 84%, var(--band-glow-2), transparent 62%),
+    var(--band-base);
+}
+
+/* Transparent "window" onto the fixed background layer. */
+.band {
+  position: relative;
+  background: transparent;
+}
+
+/* Opaque section that hides the fixed background layer. */
+.solid {
+  position: relative;
+  background: var(--bg);
+}
+
 .section-head {
   text-align: center;
   max-width: 46rem;
@@ -239,7 +282,6 @@ h4 {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;

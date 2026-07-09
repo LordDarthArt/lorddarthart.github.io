@@ -21,7 +21,7 @@ export const education: EducationItem[] = [
     period: "2017",
     summary: {
       en: "Took part as a programmer.",
-      ru: "Участие в роли программиста.",
+      ru: "Участвовал как программист.",
     },
     image: "images/worldskills.jpg",
     link: { label: "worldskills.ru", url: "https://worldskills.ru/" },
@@ -39,7 +39,7 @@ export const education: EducationItem[] = [
     image: "images/sololearn.jpg",
     note: {
       en: "International platform for beginner and experienced programmers to learn and discuss.",
-      ru: "Международная платформа, где начинающие и опытные программисты учатся и обсуждают.",
+      ru: "Международная платформа, где программисты — и новички, и опытные — учатся и общаются.",
     },
     certificates: [
       {

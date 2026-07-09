@@ -2,6 +2,7 @@ import { leadership } from "../data/leadership";
 import { useReveal } from "../hooks/useReveal";
 import { useI18n } from "../i18n/LanguageContext";
 import { Icon } from "./Icon";
+import { SectionHead } from "./SectionHead";
 import styles from "./Leadership.module.css";
 
 export function Leadership() {
@@ -9,13 +10,13 @@ export function Leadership() {
   const reveal = useReveal();
 
   return (
-    <section id="expertise" className={`section ${styles.section}`}>
+    <section id="expertise" className={`section band ${styles.section}`}>
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">{ui.leadership.eyebrow}</span>
-          <h2 className="section-title">{ui.leadership.title}</h2>
-          <p className="section-sub">{ui.leadership.sub}</p>
-        </div>
+        <SectionHead
+          eyebrow={ui.leadership.eyebrow}
+          title={ui.leadership.title}
+          sub={ui.leadership.sub}
+        />
 
         <div className={styles.grid} ref={reveal}>
           {leadership.map((card) => (

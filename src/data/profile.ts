@@ -12,7 +12,7 @@ export const profile: Profile = {
   // {years} is substituted with the auto-computed experience (see lib/experience).
   tagline: {
     en: "{years} years in mobile — I lead the engineering on Android products: technical direction, the quality bar and delivery across Kotlin, Coroutines, Compose and KMM, and go wide into iOS, Flutter and backend when a product needs it.",
-    ru: "{years} лет в мобильной разработке — веду инженерку Android-продуктов: техническое направление, планка качества и доставка на Kotlin, Coroutines, Compose и KMM, ухожу вширь в iOS, Flutter и бэкенд, когда это нужно продукту.",
+    ru: "{years} лет в мобильной разработке — веду инженерную часть Android-продуктов: техническое направление, качество и доставку до релиза. Основной стек — Kotlin, Coroutines, Compose и KMM; когда нужно продукту, берусь за iOS, Flutter и бэкенд.",
   },
   // Started commercial Android development in March 2017.
   careerStart: "2017-03-01",

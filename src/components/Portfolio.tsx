@@ -5,6 +5,7 @@ import { useI18n } from "../i18n/LanguageContext";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectDetails } from "./ProjectDetails";
 import { Modal } from "./Modal";
+import { SectionHead } from "./SectionHead";
 import styles from "./Portfolio.module.css";
 import cards from "./cards.module.css";
 
@@ -30,13 +31,13 @@ export function Portfolio() {
   );
 
   return (
-    <section id="work" className="section">
+    <section id="work" className="section solid">
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">{ui.portfolio.eyebrow}</span>
-          <h2 className="section-title">{ui.portfolio.title}</h2>
-          <p className="section-sub">{ui.portfolio.sub}</p>
-        </div>
+        <SectionHead
+          eyebrow={ui.portfolio.eyebrow}
+          title={ui.portfolio.title}
+          sub={ui.portfolio.sub}
+        />
 
         <div className={styles.filters} role="tablist" aria-label={ui.portfolio.eyebrow}>
           {filters.map((option) => (

@@ -3,6 +3,7 @@ import type { ContactIcon } from "../types";
 import { useReveal } from "../hooks/useReveal";
 import { useI18n } from "../i18n/LanguageContext";
 import { Icon, type IconName } from "./Icon";
+import { SectionHead } from "./SectionHead";
 import styles from "./Contacts.module.css";
 
 const ICON_MAP: Record<ContactIcon, IconName> = {
@@ -33,13 +34,13 @@ export function Contacts() {
   const domain = siteDomain();
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section solid">
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">{ui.contacts.eyebrow}</span>
-          <h2 className="section-title">{ui.contacts.title}</h2>
-          <p className="section-sub">{ui.contacts.sub}</p>
-        </div>
+        <SectionHead
+          eyebrow={ui.contacts.eyebrow}
+          title={ui.contacts.title}
+          sub={ui.contacts.sub}
+        />
 
         <div className={styles.grid} ref={reveal}>
           {contacts.map((contact) => {

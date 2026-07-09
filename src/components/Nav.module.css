@@ -11,8 +11,9 @@
 }
 
 .scrolled {
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: blur(14px);
+  /* Solid (no backdrop-filter): a frosted blur re-samples the scrolling
+     content every frame and stutters badly at section boundaries. */
+  background: var(--bg);
   border-bottom-color: var(--border);
   box-shadow: 0 8px 30px -24px rgba(0, 0, 0, 0.8);
 }
@@ -122,8 +123,7 @@
     align-items: stretch;
     gap: 0.15rem;
     padding: 0.75rem var(--gutter) 1.1rem;
-    background: color-mix(in srgb, var(--bg) 96%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
     transform: translateY(-12px);

@@ -6,6 +6,7 @@ import { useReveal } from "../hooks/useReveal";
 import { useI18n } from "../i18n/LanguageContext";
 import { Modal } from "./Modal";
 import { Icon } from "./Icon";
+import { SectionHead } from "./SectionHead";
 import cards from "./cards.module.css";
 import styles from "./Education.module.css";
 
@@ -81,13 +82,13 @@ export function Education() {
   const [active, setActive] = useState<EducationItem | null>(null);
 
   return (
-    <section id="education" className={`section ${styles.section}`}>
+    <section id="education" className={`section band ${styles.section}`}>
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">{ui.education.eyebrow}</span>
-          <h2 className="section-title">{ui.education.title}</h2>
-          <p className="section-sub">{ui.education.sub}</p>
-        </div>
+        <SectionHead
+          eyebrow={ui.education.eyebrow}
+          title={ui.education.title}
+          sub={ui.education.sub}
+        />
 
         <div className={cards.grid}>
           {education.map((item) => (

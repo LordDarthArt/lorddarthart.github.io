@@ -85,9 +85,8 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text);
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
   margin-bottom: 1.6rem;
 }
 .eyebrow svg {
